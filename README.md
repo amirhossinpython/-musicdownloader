@@ -100,7 +100,7 @@ http://127.0.0.1:5000
 11. تمام مقدار آن را کپی کنید. شبیه این است:
 
     ```text
-    eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJsb2dpblR5cGUiOi4uLg.abc123
+    eyJhbGci............
     ```
 
     سه قسمت دارد که با نقطه جدا شدهاند. حتماً **همه آن را** از `eyJ` تا آخر کپی کنید.
