@@ -1,0 +1,45 @@
+{
+  "schedule": {
+    "enabled": true,
+    "weekday": 0,
+    "time": "03:00",
+    "lastRun": ""
+  },
+  "jobs": [
+    {
+      "id": "e6066292d0",
+      "kind": "single",
+      "title": "دانلود تکی (1)",
+      "status": "done",
+      "total": 1,
+      "done": 0,
+      "skipped": 1,
+      "expired": 0,
+      "failed": 0,
+      "started": "2026-12-14T20:33:07",
+      "finished": "2026-12-14T20:33:12",
+      "logs": [
+        {
+          "time": "20:33:07",
+          "level": "info",
+          "message": "دریافت لیست آهنگ ها از حساب…"
+        },
+        {
+          "time": "20:33:12",
+          "level": "info",
+          "message": "حالت تکی: 1 آهنگ انتخاب شد."
+        },
+        {
+          "time": "20:33:12",
+          "level": "skip",
+          "message": "7477850_01_انگیزه به ادامه.mp3 — از قبل دانلود شده، رد شد."
+        },
+        {
+          "time": "20:33:12",
+          "level": "ok",
+          "message": "پایان: 0 دانلود شد | 1 ردشده | 0 منقضی | 0 ناموفق"
+        }
+      ]
+    }
+  ]
+}

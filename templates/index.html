@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MusicHero Downloader | پنل دانلود آهنگ ها</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="app">
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-mark">♪</div>
+            <div>
+                <h1>MusicHero <span>پنل دانلود آهنگ</span></h1>
+                <p>مدیریت آهنگ های حساب MusicHero.ai</p>
+            </div>
+        </div>
+        <div class="topbar-right">
+            <span class="pill" id="pillToken"><i class="dot"></i> توکن</span>
+            <span class="pill" id="pillLibrary"><i class="dot"></i> کتابخانه</span>
+            <span class="pill" id="pillSchedule"><i class="dot"></i> هفتگی</span>
+            <button class="icon-btn" id="themeBtn" title="تغییر تم" aria-label="تغییر تم">◐</button>
+        </div>
+    </header>
+
+    <main class="layout">
+        <section class="card span-4" id="tokenCard">
+            <div class="card-head">
+                <div>
+                    <h2>توکن دسترسی</h2>
+                    <p>برای عوض کردن توکن، فقط مقدار جدید رو بذار و ذخیره کن.</p>
+                </div>
+                <span class="tag" id="tokenSource">منبع: -</span>
+            </div>
+            <div class="token-row">
+                <input type="password" id="tokenInput" placeholder="توکن جدید (JWT)" autocomplete="off" spellcheck="false">
+                <button class="btn primary" id="saveTokenBtn">ذخیره توکن</button>
+                <button class="btn" id="testTokenBtn">تست اتصال</button>
+                <button class="btn danger-ghost" id="deleteTokenBtn">حذف</button>
+            </div>
+            <div class="token-current" id="tokenCurrent">توکن فعلی: -</div>
+        </section>
+
+        <section class="card span-4" id="actionCard">
+            <div class="card-head">
+                <div>
+                    <h2>عملیات دانلود</h2>
+                    <p>گروهی یا تکی — آهنگ های دانلودشده دوباره دانلود نمیشن.</p>
+                </div>
+            </div>
+            <div class="actions">
+                <button class="btn primary big" id="downloadAllBtn">⬇ دانلود گروهی</button>
+                <button class="btn big" id="downloadSelectedBtn">⬇ دانلود انتخاب شده</button>
+                <button class="btn big" id="refreshBtn">⟳ بازخوانی لیست</button>
+            </div>
+            <label class="checkline"><input type="checkbox" id="forceCheck"> دانلود مجدد حتی اگر فایل موجود باشد (force)</label>
+        </section>
+
+        <section class="card span-4" id="scheduleCard">
+            <div class="card-head">
+                <div>
+                    <h2>دانلود هفتگی خودکار</h2>
+                    <p>هر هفته در روز و ساعت مشخص، آهنگ های جدید به صورت خودکار دانلود میشن.</p>
+                </div>
+            </div>
+            <div class="schedule-row">
+                <label class="switch"><input type="checkbox" id="scheduleEnabled"><span></span>فعال</label>
+                <select id="scheduleDay">
+                    <option value="0">دوشنبه</option>
+                    <option value="1">سهشنبه</option>
+                    <option value="2">چهارشنبه</option>
+                    <option value="3">پنجشنبه</option>
+                    <option value="4">جمعه</option>
+                    <option value="5">شنبه</option>
+                    <option value="6">یکشنبه</option>
+                </select>
+                <input type="time" id="scheduleTime" value="03:00">
+                <button class="btn primary" id="saveScheduleBtn">ذخیره</button>
+            </div>
+            <div class="muted" id="scheduleInfo">آخرین اجرا: -</div>
+        </section>
+
+        <section class="card span-12" id="statsCard">
+            <div class="stat-grid">
+                <div class="stat"><span>کل آهنگ های حساب</span><strong id="statTotal">-</strong></div>
+                <div class="stat"><span>دانلود شده</span><strong id="statDownloaded">-</strong></div>
+                <div class="stat accent"><span>آهنگ جدید</span><strong id="statPending">-</strong></div>
+                <div class="stat"><span>حجم کتابخانه</span><strong id="statSize">-</strong></div>
+                <div class="stat"><span>لینک منقضی</span><strong id="statExpired">-</strong></div>
+            </div>
+        </section>
+
+        <section class="card span-8" id="songsCard">
+            <div class="card-head">
+                <div>
+                    <h2>آهنگ ها</h2>
+                    <p id="songsHint">لیست آهنگای حساب و وضعیت دانلودشان.</p>
+                </div>
+                <label class="checkline"><input type="checkbox" id="selectAll"> انتخاب همه</label>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th>عنوان</th>
+                            <th>تاریخ ساخت</th>
+                            <th>مدت</th>
+                            <th>وضعیت</th>
+                            <th>حجم</th>
+                            <th>عملیات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="songsBody">
+                        <tr><td colspan="7" class="empty">در حال بارگذاری…</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="card span-4" id="jobCard">
+            <div class="card-head">
+                <div>
+                    <h2>پیشرفت و لاگ</h2>
+                    <p id="jobTitle">  job فعلی: هیچ  </p>
+                </div>
+            </div>
+            <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+            <div class="progress-meta" id="progressMeta">آماده</div>
+            <div class="logbox" id="logBox"><div class="log muted">هنوز jobای اجرا نشده.</div></div>
+        </section>
+
+        <section class="card span-12" id="reportsCard">
+            <div class="card-head">
+                <div>
+                    <h2>گزارشات</h2>
+                    <p>خلاصه وضعیت کتابخانه و عملیات دانلود.</p>
+                </div>
+                <button class="btn" id="refreshReportsBtn">⟳ بهروزرسانی</button>
+            </div>
+            <div class="report-grid" id="reportGrid"></div>
+        </section>
+    </main>
+
+    <footer>MusicHero Download Panel · ساخته شده با Flask + HTML + CSS + JS</footer>
+</div>
+
+<div class="toast-wrap" id="toastWrap"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
